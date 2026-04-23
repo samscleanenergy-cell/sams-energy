@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMS ENERGY – Solar Panel Installation India</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sun: #F5A623;
+    --sun-deep: #E8861A;
+    --green: #1B7A4A;
+    --green-light: #E8F5EE;
+    --dark: #0D1B12;
+    --dark-2: #162A1C;
+    --mid: #2D4A35;
+    --text-muted: #7A9A82;
+    --white: #FAFFF8;
+    --card-bg: #111E16;
+    --border: rgba(245, 166, 35, 0.2);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(13, 27, 18, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--font-head);
+    font-size: 1.4rem; font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .logo span { color: var(--sun); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--sun); }
+  .nav-cta {
+    background: var(--sun); color: var(--dark) !important;
+    padding: 0.5rem 1.25rem; border-radius: 100px;
+    font-weight: 600 !important; transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--sun-deep) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(245,166,35,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(27,122,74,0.12) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--sun) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--sun) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--sun);
+    margin-bottom: 1.5rem; position: relative;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 30px; height: 1px; background: var(--sun);
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -0.03em; position: relative;
+    max-width: 800px;
+  }
+  .hero h1 .highlight { color: var(--sun); display: block; }
+  .hero-sub {
+    margin: 2rem 0 3rem;
+    font-size: 1.1rem; font-weight: 300; line-height: 1.7;
+    color: rgba(250,255,248,0.7); max-width: 500px; position: relative;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; position: relative; }
+  .btn-primary {
+    background: var(--sun); color: var(--dark);
+    padding: 1rem 2rem; border-radius: 100px;
+    font-family: var(--font-head); font-weight: 700; font-size: 0.9rem;
+    letter-spacing: 0.02em; text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sun-deep); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--white); font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+    opacity: 0.7; transition: opacity 0.2s;
+  }
+  .btn-ghost:hover { opacity: 1; }
+  .btn-ghost .arrow {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid rgba(250,255,248,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .hero-stats {
+    margin-top: 5rem; display: flex; gap: 3rem;
+    border-top: 1px solid var(--border); padding-top: 2rem;
+    position: relative;
+  }
+  .hero-stat-num {
+    font-family: var(--font-head); font-size: 2.5rem; font-weight: 800;
+    color: var(--sun); line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .solar-icon {
+    position: absolute; right: 3rem; top: 50%;
+    transform: translateY(-50%);
+    width: 480px; height: 480px; opacity: 0.12;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--sun); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--sun); }
+  h2 {
+    font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;
+  }
+  .section-header { max-width: 600px; margin-bottom: 4rem; }
+  .section-header p { color: rgba(250,255,248,0.6); margin-top: 1rem; font-size: 1rem; line-height: 1.7; }
+
+  /* ── BANNER STRIP ── */
+  .banner-strip {
+    background: var(--sun); color: var(--dark);
+    padding: 1.2rem 3rem;
+    display: flex; gap: 4rem; align-items: center;
+    overflow: hidden;
+  }
+  .banner-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: var(--font-head); font-weight: 700; font-size: 0.9rem;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .banner-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dark); opacity: 0.4; }
+
+  /* ── WHY CHOOSE ── */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: 1rem; overflow: hidden;
+  }
+  .why-card {
+    background: var(--card-bg); padding: 2.5rem;
+    transition: background 0.3s;
+  }
+  .why-card:hover { background: var(--dark-2); }
+  .why-num {
+    font-family: var(--font-head); font-size: 3rem; font-weight: 800;
+    color: var(--border); line-height: 1; margin-bottom: 1rem;
+  }
+  .why-card h3 {
+    font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .why-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+  .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  /* ── STEPS ── */
+  .steps-layout { display: flex; gap: 3rem; align-items: flex-start; }
+  .steps-list { flex: 1; }
+  .step-item {
+    display: flex; gap: 1.5rem; padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    opacity: 0.5; transition: opacity 0.3s;
+    cursor: pointer;
+  }
+  .step-item:hover, .step-item.active { opacity: 1; }
+  .step-item.active .step-num { color: var(--sun); border-color: var(--sun); }
+  .step-num {
+    font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.3s;
+  }
+  .step-content h3 {
+    font-family: var(--font-head); font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .step-content p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+  .steps-visual {
+    flex: 1; position: sticky; top: 8rem;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 1.5rem; padding: 3rem; min-height: 320px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .steps-visual-icon { font-size: 5rem; margin-bottom: 1.5rem; }
+  .steps-visual-title {
+    font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+    text-align: center; margin-bottom: 0.75rem;
+  }
+  .steps-visual-desc { color: var(--text-muted); text-align: center; font-size: 0.9rem; line-height: 1.7; }
+
+  /* ── SUBSIDY ── */
+  .subsidy-block {
+    background: linear-gradient(135deg, var(--green) 0%, var(--dark-2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem; padding: 4rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 3rem;
+  }
+  .subsidy-amount {
+    font-family: var(--font-head); font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800; color: var(--sun); line-height: 1;
+  }
+  .subsidy-block h3 {
+    font-family: var(--font-head); font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .subsidy-block p { color: rgba(250,255,248,0.7); max-width: 400px; line-height: 1.7; }
+  .subsidy-info { flex: 1; }
+
+  /* ── CALCULATOR ── */
+  .calc-wrapper {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 1.5rem; padding: 3rem;
+    max-width: 700px; margin: 0 auto;
+  }
+  .calc-title {
+    font-family: var(--font-head); font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 2rem; text-align: center;
+  }
+  .calc-field { margin-bottom: 1.5rem; }
+  .calc-field label {
+    display: block; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .calc-field input, .calc-field select {
+    width: 100%; background: var(--dark); border: 1px solid var(--border);
+    color: var(--white); padding: 0.9rem 1.2rem;
+    border-radius: 0.75rem; font-family: var(--font-body); font-size: 1rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .calc-field input:focus, .calc-field select:focus { border-color: var(--sun); }
+  .calc-field select option { background: var(--dark); }
+  .calc-results {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .calc-result-card {
+    background: var(--dark); border: 1px solid var(--border);
+    border-radius: 1rem; padding: 1.25rem; text-align: center;
+  }
+  .calc-result-num {
+    font-family: var(--font-head); font-size: 1.8rem; font-weight: 800;
+    color: var(--sun);
+  }
+  .calc-result-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+  .calc-btn {
+    width: 100%; background: var(--sun); color: var(--dark);
+    border: none; padding: 1rem; border-radius: 100px;
+    font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+    cursor: pointer; margin-top: 1.5rem; transition: background 0.2s;
+  }
+  .calc-btn:hover { background: var(--sun-deep); }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 780px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    width: 100%; background: none; border: none; color: var(--white);
+    font-family: var(--font-head); font-size: 1rem; font-weight: 600;
+    text-align: left; padding: 1.5rem 0;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--sun); }
+  .faq-q .faq-icon { font-size: 1.2rem; flex-shrink: 0; transition: transform 0.3s; }
+  .faq-q.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    color: var(--text-muted); font-size: 0.9rem; line-height: 1.8;
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-a.open { max-height: 300px; padding-bottom: 1.5rem; }
+
+  /* ── CONTACT ── */
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { margin-bottom: 1.5rem; }
+  .contact-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .contact-detail-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--card-bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-detail-text { font-size: 0.9rem; color: rgba(250,255,248,0.8); }
+  .contact-form { background: var(--card-bg); border: 1px solid var(--border); border-radius: 1.5rem; padding: 2.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { margin-bottom: 1.25rem; }
+  .form-field label {
+    display: block; font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .form-field input, .form-field select, .form-field textarea {
+    width: 100%; background: var(--dark); border: 1px solid var(--border);
+    color: var(--white); padding: 0.85rem 1.1rem;
+    border-radius: 0.75rem; font-family: var(--font-body); font-size: 0.95rem;
+    outline: none; transition: border-color 0.2s; resize: none;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--sun); }
+  .form-field select option { background: var(--dark); }
+  .form-submit {
+    width: 100%; background: var(--sun); color: var(--dark);
+    border: none; padding: 1rem; border-radius: 100px;
+    font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--sun-deep); }
+  #form-success {
+    display: none; text-align: center; padding: 1rem;
+    color: var(--sun); font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--card-bg); border-top: 1px solid var(--border);
+    padding: 3rem; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo { font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; }
+  .footer-logo span { color: var(--sun); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: var(--text-muted); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sun); }
+  .footer-copy { color: var(--text-muted); font-size: 0.8rem; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 99;
+    background: #25D366; width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.8s ease forwards; }
+  .fade-up-2 { animation: fadeUp 0.8s 0.15s ease both; }
+  .fade-up-3 { animation: fadeUp 0.8s 0.3s ease both; }
+  .fade-up-4 { animation: fadeUp 0.8s 0.45s ease both; }
+
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+  .spin-slow { animation: spin-slow 40s linear infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero h1 { font-size: 2.8rem; }
+    .hero-stats { gap: 2rem; }
+    .solar-icon { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .steps-layout { flex-direction: column; }
+    .steps-visual { position: static; }
+    .subsidy-block { flex-direction: column; padding: 2.5rem; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .banner-strip { gap: 2rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SAMS <span>ENERGY</span></div>
+  <ul>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#savings">Savings</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Get Free Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <svg class="solar-icon spin-slow" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="80" stroke="#F5A623" stroke-width="2"/>
+    <circle cx="200" cy="200" r="120" stroke="#F5A623" stroke-width="1" stroke-dasharray="8 8"/>
+    <circle cx="200" cy="200" r="160" stroke="#F5A623" stroke-width="0.5" stroke-dasharray="4 12"/>
+    <line x1="200" y1="60" x2="200" y2="20" stroke="#F5A623" stroke-width="3"/>
+    <line x1="200" y1="380" x2="200" y2="340" stroke="#F5A623" stroke-width="3"/>
+    <line x1="60" y1="200" x2="20" y2="200" stroke="#F5A623" stroke-width="3"/>
+    <line x1="380" y1="200" x2="340" y2="200" stroke="#F5A623" stroke-width="3"/>
+    <line x1="113" y1="113" x2="85" y2="85" stroke="#F5A623" stroke-width="3"/>
+    <line x1="315" y1="315" x2="287" y2="287" stroke="#F5A623" stroke-width="3"/>
+    <line x1="287" y1="113" x2="315" y2="85" stroke="#F5A623" stroke-width="3"/>
+    <line x1="85" y1="315" x2="113" y2="287" stroke="#F5A623" stroke-width="3"/>
+    <rect x="155" y="155" width="90" height="90" rx="4" stroke="#F5A623" stroke-width="2"/>
+  </svg>
+
+  <div class="hero-eyebrow fade-up">India's Trusted Solar Partner</div>
+  <h1 class="fade-up-2">
+    Power Your Home
+    <span class="highlight">With Sunlight</span>
+  </h1>
+  <p class="hero-sub fade-up-3">Save up to 95% on electricity bills with premium rooftop solar systems. Government subsidy up to ₹78,000. No-cost EMI from ₹2,170/month.</p>
+  <div class="hero-actions fade-up-4">
+    <a href="#contact" class="btn-primary">Get Free Home Visit</a>
+    <a href="#process" class="btn-ghost">
+      How it works
+      <span class="arrow">→</span>
+    </a>
+  </div>
+  <div class="hero-stats fade-up-4">
+    <div>
+      <div class="hero-stat-num">500+</div>
+      <div class="hero-stat-label">Happy Homes</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">95%</div>
+      <div class="hero-stat-label">Bill Reduction</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">25 yrs</div>
+      <div class="hero-stat-label">Panel Warranty</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">24 hrs</div>
+      <div class="hero-stat-label">Installation</div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner-strip">
+  <div class="banner-item">☀️ Save 95% on Electricity Bills</div>
+  <div class="banner-dot"></div>
+  <div class="banner-item">🏛️ Govt Subsidy up to ₹78,000</div>
+  <div class="banner-dot"></div>
+  <div class="banner-item">💳 0% EMI from ₹2,170/month</div>
+  <div class="banner-dot"></div>
+  <div class="banner-item">🛡️ 25-Year Panel Warranty</div>
+  <div class="banner-dot"></div>
+  <div class="banner-item">⚡ Installed in 24 Hours</div>
+  <div class="banner-dot"></div>
+  <div class="banner-item">☀️ Save 95% on Electricity Bills</div>
+</div>
+
+<!-- WHY CHOOSE -->
+<section id="why">
+  <div class="section-label">Why SAMS Energy</div>
+  <div class="section-header">
+    <h2>Everything you need, done for you</h2>
+    <p>From first visit to final subsidy — we handle every step with zero hassle for you.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-icon">⚡</div>
+      <h3>Installed in 24 Hours</h3>
+      <p>Our expert team installs your complete rooftop solar system within a single day — cleanly, professionally, and with zero disruption to your home.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-icon">💰</div>
+      <h3>0% EMI Financing</h3>
+      <p>Go solar without breaking your savings. Our flexible EMI plans start from just ₹2,170/month with zero interest for up to 6 months.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-icon">🛠️</div>
+      <h3>5-Year Maintenance</h3>
+      <p>Monthly deep cleaning, health checks and repairs are all included. Your system stays at peak performance — we take care of it completely.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-icon">🌪️</div>
+      <h3>Windproof Structure</h3>
+      <p>Our mounting structures are engineered to withstand winds up to 175 km/h and resist corrosion — built for India's tough weather conditions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <div class="section-header">
+    <h2>Solar in 6 simple steps</h2>
+    <p>We provide end-to-end support from design and installation to maintenance and subsidy paperwork.</p>
+  </div>
+  <div class="steps-layout">
+    <div class="steps-list" id="steps-list">
+      <div class="step-item active" data-icon="🏠" data-title="Free Home Visit" data-desc="Our solar expert visits your home, assesses your rooftop, and gives you a detailed feasibility report — at zero cost.">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Free Home Visit</h3>
+          <p>Our solar expert visits your home and assesses your rooftop for installation.</p>
+        </div>
+      </div>
+      <div class="step-item" data-icon="📋" data-title="Personalised Quote" data-desc="Based on your energy usage and roof area, we create a custom proposal with system size, savings estimate, and total cost — tailored just for you.">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Personalised Quote</h3>
+          <p>Based on your energy requirements, our team will create a custom proposal for you.</p>
+        </div>
+      </div>
+      <div class="step-item" data-icon="📄" data-title="Subsidy Paperwork" data-desc="We handle all government paperwork and coordinate directly with the local EB office for a smooth, stress-free approval process.">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Govt Paperwork & Subsidy Help</h3>
+          <p>We handle all paperwork and coordinate with the local EB office on your behalf.</p>
+        </div>
+      </div>
+      <div class="step-item" data-icon="⚡" data-title="24-Hour Installation" data-desc="Your complete rooftop solar system is installed within 24 hours — professionally, cleanly, and with zero disruption to your daily routine.">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Installation in 24 Hours</h3>
+          <p>Your rooftop solar system will be installed promptly, cleanly, and professionally.</p>
+        </div>
+      </div>
+      <div class="step-item" data-icon="🔌" data-title="Grid Connection" data-desc="We assist you with the nearest EB office to integrate your system with the power grid and install your new bi-directional electricity meter.">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>Connection to the Grid</h3>
+          <p>We assist with EB office coordination to connect your system to the power grid.</p>
+        </div>
+      </div>
+      <div class="step-item" data-icon="🌞" data-title="Start Saving!" data-desc="Your solar system is live. From day one, you're generating clean energy, slashing your electricity bill, and earning returns on your investment.">
+        <div class="step-num">06</div>
+        <div class="step-content">
+          <h3>Redeem Your Subsidy & Save</h3>
+          <p>Your solar system is now active — start saving on electricity bills from day one.</p>
+        </div>
+      </div>
+    </div>
+    <div class="steps-visual" id="steps-visual">
+      <div class="steps-visual-icon" id="sv-icon">🏠</div>
+      <div class="steps-visual-title" id="sv-title">Free Home Visit</div>
+      <div class="steps-visual-desc" id="sv-desc">Our solar expert visits your home, assesses your rooftop, and gives you a detailed feasibility report — at zero cost.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSIDY -->
+<section id="savings">
+  <div class="subsidy-block">
+    <div>
+      <div class="section-label">Government Subsidy</div>
+      <div class="subsidy-amount">₹78,000</div>
+    </div>
+    <div class="subsidy-info">
+      <h3>Get your subsidy in 15 days</h3>
+      <p>Under the PM Surya Ghar Muft Bijli Yojana, Indian homeowners can claim substantial government subsidies for rooftop solar. We handle the entire application process — you receive the subsidy directly in your bank account within 15 days of installation.</p>
+      <br>
+      <a href="#contact" class="btn-primary" style="font-size:0.85rem; padding: 0.75rem 1.5rem;">Check Your Eligibility →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section>
+  <div class="section-label">Solar Savings</div>
+  <div class="section-header">
+    <h2>Calculate your savings</h2>
+    <p>See how much you can save on your electricity bill with a rooftop solar system.</p>
+  </div>
+  <div class="calc-wrapper">
+    <div class="calc-title">☀️ Solar Savings Estimator</div>
+    <div class="calc-field">
+      <label>Monthly Electricity Bill (₹)</label>
+      <input type="number" id="bill-input" placeholder="e.g. 3000" value="3000" min="500" max="30000">
+    </div>
+    <div class="calc-field">
+      <label>Roof Area Available</label>
+      <select id="roof-select">
+        <option value="small">Small (up to 100 sq ft)</option>
+        <option value="medium" selected>Medium (100–300 sq ft)</option>
+        <option value="large">Large (300+ sq ft)</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calculateSavings()">Calculate My Savings</button>
+    <div class="calc-results" id="calc-results" style="display:none;">
+      <div class="calc-result-card">
+        <div class="calc-result-num" id="res-annual">₹0</div>
+        <div class="calc-result-label">Annual Savings</div>
+      </div>
+      <div class="calc-result-card">
+        <div class="calc-result-num" id="res-lifetime">₹0</div>
+        <div class="calc-result-label">25-Year Savings</div>
+      </div>
+      <div class="calc-result-card">
+        <div class="calc-result-num" id="res-system">0 kW</div>
+        <div class="calc-result-label">Recommended System</div>
+      </div>
+      <div class="calc-result-card">
+        <div class="calc-result-num" id="res-payback">0 yrs</div>
+        <div class="calc-result-label">Payback Period</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">FAQs</div>
+  <div class="section-header">
+    <h2>Common questions</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How much can I save with solar in India? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Most homeowners save 80–95% on their monthly electricity bills. A typical home spending ₹3,000/month can reduce the bill to as low as ₹150–₹600 depending on system size and usage patterns. Over 25 years, the savings often exceed ₹8–12 lakhs.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What is the government subsidy available? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Under PM Surya Ghar Muft Bijli Yojana, residential consumers can get a subsidy of up to ₹78,000 for systems above 3 kW. For 1 kW, the subsidy is ₹30,000, for 2 kW it's ₹60,000, and for 3 kW and above it's ₹78,000. We handle all the paperwork and get the subsidy credited to your account within 15 days.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How long does installation take? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">The physical installation of your rooftop solar panels is completed within 24 hours by our trained team. The entire end-to-end process — from home visit to grid connection — typically takes 2–3 weeks, including government approval and net metering setup.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What happens on cloudy days or at night? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">During cloudy days, panels still produce 20–40% of their normal output. At night, your home automatically draws electricity from the grid. With net metering, any excess energy you generate during the day is exported to the grid, and you get credits on your bill.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What is the lifespan and warranty of the panels? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Solar panels we install come with a 25-year performance warranty guaranteeing at least 80% output. The mounting structure is corrosion-free and can withstand winds up to 175 km/h. We also include 5 years of free professional maintenance — monthly cleaning and health checks.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I afford solar with EMI? <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Absolutely. We offer 0% interest EMI for up to 6 months, with plans starting from just ₹2,170/month. We also have tie-ups with nationalised banks (SBI, HDFC, ICICI, Canara, Punjab National Bank) for long-term solar loans at rates as low as 6.75% per annum for up to 10 years.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--card-bg);">
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="section-label">Get in Touch</div>
+      <h2>Book your free home visit today</h2>
+      <p>Schedule a FREE solar consultation — our expert will visit your home, assess your rooftop, and give you a personalised quote with no obligations.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">+91 98765 43210</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">info@samsenergy.in</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">Serving Chennai & surrounding areas across Tamil Nadu</div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div id="form-success">✅ Thank you! We'll call you within 24 hours.</div>
+      <div id="form-body">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Your Name</label>
+            <input type="text" id="f-name" placeholder="Ramesh Kumar">
+          </div>
+          <div class="form-field">
+            <label>Mobile Number</label>
+            <input type="tel" id="f-mobile" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Pin Code</label>
+            <input type="text" id="f-pin" placeholder="600001">
+          </div>
+          <div class="form-field">
+            <label>Monthly Bill (Bi-monthly)</label>
+            <select id="f-bill">
+              <option value="">Select range</option>
+              <option>Less than ₹2,000</option>
+              <option>₹2,000 – ₹5,000</option>
+              <option>Above ₹5,000</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Message (Optional)</label>
+          <textarea id="f-msg" rows="3" placeholder="Any questions or special requirements..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Book Free Home Visit →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">SAMS <span>ENERGY</span></div>
+    <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Renewable Energy Solutions for India</div>
+  </div>
+  <div class="footer-links">
+    <a href="#why">Why Us</a>
+    <a href="#process">Process</a>
+    <a href="#savings">Savings</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 SAMS Energy. All rights reserved.</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919876543210" class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Steps interactivity
+  const stepItems = document.querySelectorAll('.step-item');
+  const svIcon = document.getElementById('sv-icon');
+  const svTitle = document.getElementById('sv-title');
+  const svDesc = document.getElementById('sv-desc');
+
+  stepItems.forEach(item => {
+    item.addEventListener('click', () => {
+      stepItems.forEach(s => s.classList.remove('active'));
+      item.classList.add('active');
+      svIcon.textContent = item.dataset.icon;
+      svTitle.textContent = item.dataset.title;
+      svDesc.textContent = item.dataset.desc;
+    });
+  });
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q.open').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  // Calculator
+  function calculateSavings() {
+    const bill = parseFloat(document.getElementById('bill-input').value) || 3000;
+    const roof = document.getElementById('roof-select').value;
+    const multiplier = roof === 'small' ? 1 : roof === 'medium' ? 2 : 3;
+
+    const reduction = 0.90;
+    const annualSavings = Math.round(bill * 12 * reduction);
+    const lifetimeSavings = Math.round(annualSavings * 25);
+    const systemSize = multiplier;
+    const systemCost = systemSize * 65000;
+    const subsidy = Math.min(systemSize >= 3 ? 78000 : systemSize * 30000, 78000);
+    const netCost = systemCost - subsidy;
+    const payback = Math.round((netCost / annualSavings) * 10) / 10;
+
+    document.getElementById('res-annual').textContent = '₹' + annualSavings.toLocaleString('en-IN');
+    document.getElementById('res-lifetime').textContent = '₹' + lifetimeSavings.toLocaleString('en-IN');
+    document.getElementById('res-system').textContent = systemSize + ' kW';
+    document.getElementById('res-payback').textContent = payback + ' yrs';
+    document.getElementById('calc-results').style.display = 'grid';
+  }
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const mobile = document.getElementById('f-mobile').value.trim();
+    if (!name || !mobile) { alert('Please enter your name and mobile number.'); return; }
+    document.getElementById('form-body').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
